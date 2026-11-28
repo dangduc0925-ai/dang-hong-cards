@@ -1,6 +1,9 @@
 (() => {
   const cfg = window.SHOP_CONFIG || {};
-  const cards = Array.isArray(window.CARDS) ? window.CARDS : [];
+  let cards = Array.isArray(window.CARDS) ? window.CARDS : [];
+  const cfg = window.SHOP_CONFIG || {};
+  const ready = cfg.supabaseUrl && cfg.supabaseAnonKey && !cfg.supabaseUrl.includes("YOUR_SUPABASE") && !cfg.supabaseAnonKey.includes("YOUR_SUPABASE");
+  const db = ready && window.supabase ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey) : null;
   const $ = (id) => document.getElementById(id);
   const grid = $("product-grid"), empty = $("empty-state");
   const cart = new Map();
@@ -8,6 +11,15 @@
   const money = (value) => new Intl.NumberFormat(cfg.locale || "cs-CZ", { style: "currency", currency: cfg.currency || "CZK", maximumFractionDigits: 0 }).format(value || 0);
   const safe = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
+  async function loadLiveCards() {
+    if (!db) return;
+    try {
+      const {data,error} = await db.from("cards").select("*").order("created_at",{ascending:false});
+      if (error) throw error;
+      cards = (data||[]).map(c=>({id:c.code||c.id,dbId:c.id,name:c.name,subtitle:c.subtitle||"",category:c.category||"TRADING CARD",price:Number(c.price||0),status:c.status||"available",condition:c.condition||"",image:c.image_url||"",featured:!!c.featured}));
+      renderProducts(); renderCart();
+    } catch(e) { console.error("Supabase inventory:",e); }
+  }
   function renderProducts() {
     const term = $("search").value.trim().toLocaleLowerCase();
     const status = $("status-filter").value;
@@ -92,4 +104,5 @@
     contact.rel = "noopener noreferrer";
   }
   renderProducts(); renderCart();
+  loadLiveCards();
 })();

@@ -1,43 +1,23 @@
-# DANG HONG CARDS — GitHub Pages
+# DANG HONG CARDS — Admin Dashboard
 
-Website trưng bày và nhận yêu cầu mua football trading cards. Giao diện minimalist trắng–đen, giá VND, liên hệ qua Facebook Messenger.
+GitHub Pages chỉ host giao diện tĩnh. Trang quản trị cần Supabase để đăng nhập, lưu card và ảnh.
 
-## Cấu hình trước khi đăng
-Mở `config.js` và thay `messengerPage` bằng username hoặc Page ID Facebook của shop.
-Ví dụ: `messengerPage: "danghongcards"` sẽ mở `https://m.me/danghongcards`.
+## Bảo mật
+Chỉ dùng Project URL và anon/public key trong config.js. Không bao giờ đưa service_role key vào website. Tắt public signups và chỉ tạo tài khoản admin do bạn kiểm soát.
 
-Lưu ý: Messenger không hỗ trợ điền sẵn nội dung tin nhắn ổn định trên mọi thiết bị. Khi khách gửi đơn, website sẽ cố gắng copy nội dung đơn vào clipboard rồi mở Messenger. Khách chỉ cần dán nội dung vào cuộc trò chuyện.
+## Thiết lập Supabase
+1. Vào https://supabase.com/dashboard và tạo project.
+2. Vào Project Settings → API, lấy Project URL và anon/public key.
+3. Sửa config.js trên GitHub, điền hai giá trị đó; điền username Facebook Page vào messengerPage.
+4. Mở Supabase → SQL Editor → New query; copy toàn bộ supabase-schema.sql trong repository và Run.
+5. Trong Authentication settings, tắt public signups.
+6. Vào Authentication → Users → Add user/Create user để tạo email và mật khẩu admin riêng.
 
-## Thêm card
-1. Đặt ảnh vào `assets/cards/`, ví dụ `assets/cards/hoang-duc.jpg`.
-2. Mở `cards.js`, thêm object theo mẫu:
+## Upload lên GitHub
+Upload toàn bộ file trong gói này vào thư mục gốc repository, ghi đè file trùng tên. Bao gồm admin.html, admin.css, admin.js, supabase-schema.sql và các file storefront đã cập nhật.
 
-```js
-{
-  id: "DH007",
-  name: "Hoàng Đức",
-  subtitle: "Vietnam National Team · Limited",
-  category: "LIMITED EDITION",
-  price: 250000,
-  status: "available",
-  condition: "Mint",
-  image: "assets/cards/hoang-duc.jpg",
-  featured: true
-}
-```
+## Địa chỉ
+Cửa hàng: https://dangduc0925-ai.github.io/dang-hong-cards/
+Quản trị: https://dangduc0925-ai.github.io/dang-hong-cards/admin.html
 
-`price` là số tiền VND. Trạng thái: `available`, `reserved`, `sold`.
-Có thể thêm 100 card hoặc nhiều hơn. Nên tối ưu ảnh JPG/WebP khoảng 300–700 KB mỗi ảnh.
-
-## Đưa lên GitHub Pages
-1. Tạo repository mới trên GitHub, ví dụ `dang-hong-cards`.
-2. Upload toàn bộ nội dung thư mục này lên repository, để `index.html` ở thư mục gốc.
-3. Mở **Settings → Pages**.
-4. Chọn **Deploy from a branch**, branch `main`, folder `/ (root)`, rồi Save.
-5. Đợi GitHub deploy. Website có dạng `https://TEN-USER.github.io/dang-hong-cards/`.
-
-## Cách hoạt động / giới hạn
-- Tìm kiếm, lọc trạng thái, sắp xếp giá, giỏ hàng chạy trực tiếp trên trình duyệt.
-- Đặt hàng mở Messenger shop và copy nội dung đơn (nếu trình duyệt cho phép).
-- GitHub Pages là hosting tĩnh: không tự lưu đơn, không tự đồng bộ tồn kho, không xử lý thanh toán online. Cần xác nhận đơn, phí ship và thanh toán qua trao đổi với khách.
-- Quản lý sản phẩm bằng cách sửa `cards.js`, thêm ảnh và commit lên GitHub.
+Trang admin cho phép đăng nhập, thêm card, upload ảnh, sửa thông tin/giá/trạng thái và xóa card. Cửa hàng đọc sản phẩm từ Supabase. Đơn hàng lưu database và thanh toán online chưa được tích hợp; quy trình đặt mua hiện chuyển sang Messenger.
