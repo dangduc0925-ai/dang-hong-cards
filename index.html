@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="Bộ sưu tập và cửa hàng Football Trading Cards.">
+  <title>DANG HONG CARDS — Football Trading Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">FOOTBALL TRADING CARDS · COLLECT · TRADE · OWN A LEGEND</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Dang Hong Cards trang chủ">
+      <span class="brand-mark">DH</span>
+      <span class="brand-copy"><b>DANG HONG</b><small>FOOTBALL CARDS</small></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#collection">Bộ sưu tập</a>
+      <a href="#how-to-buy">Hướng dẫn mua</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+    <button class="cart-trigger" id="open-cart" aria-label="Mở giỏ hàng">
+      <span>GIỎ HÀNG</span><span class="cart-count" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> THE COLLECTOR'S CORNER</p>
+        <h1>MORE THAN<br><em>JUST A CARD.</em></h1>
+        <p class="hero-sub">Nơi lưu giữ những khoảnh khắc bóng đá. Khám phá bộ sưu tập trading cards độc đáo — từ những huyền thoại đến các ngôi sao hiện tại.</p>
+        <a class="primary-btn" href="#collection">KHÁM PHÁ BỘ SƯU TẬP <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Minh họa thẻ bóng đá">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-card hero-card-back"><div class="hero-card-label">COLLECTOR<br>EDITION</div><div class="hero-card-number">10</div></div>
+        <div class="hero-card hero-card-front">
+          <div class="hc-top"><span>DH / EXCLUSIVE</span><span>2026</span></div>
+          <div class="hc-player">LEGENDS<br><strong>NEVER<br>FADE.</strong></div>
+          <div class="hc-bottom"><span>FOOTBALL<br>TRADING CARD</span><b>01</b></div>
+        </div>
+        <div class="hero-stamp">EST.<br>2026</div>
+      </div>
+      <div class="hero-bottom"><span>01 — CURATED COLLECTION</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="ticker" aria-hidden="true"><div>COLLECT YOUR PASSION ✳ TRADE YOUR STORY ✳ FOOTBALL NEVER STOPS ✳&nbsp;</div><div>COLLECT YOUR PASSION ✳ TRADE YOUR STORY ✳ FOOTBALL NEVER STOPS ✳&nbsp;</div></section>
+
+    <section class="collection section-wrap" id="collection">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / THE COLLECTION</p><h2>AVAILABLE <em>CARDS.</em></h2></div>
+        <p class="section-note">Tìm kiếm, lựa chọn và sở hữu<br>những tấm card bạn yêu thích.</p>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Tìm cầu thủ, đội bóng, tên card..."></label>
+        <select id="status-filter" aria-label="Lọc tình trạng"><option value="all">Tất cả sản phẩm</option><option value="available">Còn hàng</option><option value="reserved">Đang giữ</option><option value="sold">Đã bán</option></select>
+        <select id="sort" aria-label="Sắp xếp"><option value="featured">Nổi bật</option><option value="price-asc">Giá: thấp đến cao</option><option value="price-desc">Giá: cao đến thấp</option><option value="name">Tên A–Z</option></select>
+      </div>
+      <div class="collection-meta"><span id="result-count">0 SẢN PHẨM</span><span>GIÁ HIỂN THỊ THEO CZK</span></div>
+      <div class="product-grid" id="product-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>Không tìm thấy card phù hợp. Thử từ khóa khác nhé.</div>
+    </section>
+
+    <section class="how-section" id="how-to-buy">
+      <div class="section-wrap">
+        <p class="eyebrow">02 / SIMPLE & SECURE</p><h2>HOW TO <em>COLLECT.</em></h2>
+        <div class="steps">
+          <article><span>01</span><h3>CHỌN CARD</h3><p>Khám phá bộ sưu tập, xem tình trạng và thêm sản phẩm vào giỏ hàng.</p></article>
+          <article><span>02</span><h3>GỬI ĐƠN</h3><p>Điền thông tin nhận hàng và gửi yêu cầu đặt mua qua kênh liên hệ.</p></article>
+          <article><span>03</span><h3>NHẬN HÀNG</h3><p>Shop xác nhận tổng tiền, phí vận chuyển và thống nhất cách thanh toán.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="contact-section section-wrap" id="contact">
+      <div><p class="eyebrow">03 / GET IN TOUCH</p><h2>LET'S MAKE<br><em>A DEAL.</em></h2></div>
+      <div class="contact-copy"><p>Cần thêm ảnh chi tiết, thương lượng giá hoặc hỏi về vận chuyển? Liên hệ trực tiếp để được hỗ trợ.</p><a id="contact-link" class="primary-btn" href="mailto:YOUR_EMAIL@example.com">LIÊN HỆ SHOP ↗</a><small>Thay email và thông tin liên hệ trong file <code>config.js</code>.</small></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">DH</span><span class="brand-copy"><b>DANG HONG</b><small>FOOTBALL CARDS</small></span></a><span>© 2026 DANG HONG CARDS. MADE FOR COLLECTORS.</span><a href="#collection">BACK TO TOP ↑</a></footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Giỏ hàng" aria-hidden="true">
+    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>GIỎ HÀNG</h2></div><button id="close-cart" class="icon-btn" aria-label="Đóng">✕</button></div>
+    <div id="cart-items" class="cart-items"><p class="cart-empty">Giỏ hàng đang trống.</p></div>
+    <div class="cart-footer">
+      <div class="total-line"><span>Tạm tính</span><strong id="cart-total">0 Kč</strong></div>
+      <button id="checkout-button" class="primary-btn full-btn">TIẾN HÀNH ĐẶT HÀNG ↗</button>
+      <small>Đơn hàng chỉ được xác nhận sau khi shop liên hệ lại.</small>
+    </div>
+  </aside>
+
+  <dialog id="checkout-dialog" class="checkout-dialog">
+    <form id="checkout-form">
+      <div class="drawer-head"><div><p class="eyebrow">ALMOST YOURS</p><h2>THÔNG TIN NHẬN HÀNG</h2></div><button type="button" id="close-checkout" class="icon-btn">✕</button></div>
+      <label>Họ và tên<input name="name" required autocomplete="name" placeholder="Tên người nhận"></label>
+      <label>Email hoặc số điện thoại<input name="contact" required placeholder="Thông tin để shop liên hệ"></label>
+      <label>Địa chỉ giao hàng<textarea name="address" required rows="3" placeholder="Địa chỉ, thành phố, mã bưu điện, quốc gia"></textarea></label>
+      <label>Ghi chú (không bắt buộc)<textarea name="note" rows="2" placeholder="Yêu cầu đóng gói, giao hàng..."></textarea></label>
+      <button class="primary-btn full-btn" type="submit">GỬI YÊU CẦU ĐẶT HÀNG ↗</button>
+      <p class="form-hint">Nút gửi sẽ mở email đã điền sẵn nội dung đơn hàng. Shop sẽ xác nhận phí ship và phương thức thanh toán.</p>
+    </form>
+  </dialog>
+  <script src="config.js"></script>
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
